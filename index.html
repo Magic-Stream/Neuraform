@@ -1,0 +1,1801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEURAFORM - Video Sharing Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        :root {
+            --bg-color: #e0e5ec;
+            --shadow-light: #ffffff;
+            --shadow-dark: #a3b1c6;
+            --text-primary: #4a5568;
+            --text-secondary: #718096;
+            --accent: #6366f1;
+            --accent-light: #818cf8;
+        }
+
+        body {
+            background: var(--bg-color);
+            min-height: 100vh;
+            color: var(--text-primary);
+        }
+
+        /* Neumorphic Utilities */
+        .neu-flat {
+            background: var(--bg-color);
+            box-shadow: 6px 6px 12px var(--shadow-dark),
+                        -6px -6px 12px var(--shadow-light);
+            border-radius: 15px;
+        }
+
+        .neu-pressed {
+            background: var(--bg-color);
+            box-shadow: inset 4px 4px 8px var(--shadow-dark),
+                        inset -4px -4px 8px var(--shadow-light);
+            border-radius: 15px;
+        }
+
+        .neu-convex {
+            background: linear-gradient(145deg, #f0f5fc, #cacfd6);
+            box-shadow: 6px 6px 12px var(--shadow-dark),
+                        -6px -6px 12px var(--shadow-light);
+            border-radius: 15px;
+        }
+
+        .neu-btn {
+            background: var(--bg-color);
+            box-shadow: 4px 4px 8px var(--shadow-dark),
+                        -4px -4px 8px var(--shadow-light);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--text-primary);
+        }
+
+        .neu-btn:hover {
+            box-shadow: 2px 2px 4px var(--shadow-dark),
+                        -2px -2px 4px var(--shadow-light);
+        }
+
+        .neu-btn:active, .neu-btn.active {
+            box-shadow: inset 3px 3px 6px var(--shadow-dark),
+                        inset -3px -3px 6px var(--shadow-light);
+        }
+
+        .neu-input {
+            background: var(--bg-color);
+            box-shadow: inset 3px 3px 6px var(--shadow-dark),
+                        inset -3px -3px 6px var(--shadow-light);
+            border: none;
+            border-radius: 12px;
+            padding: 12px 16px;
+            color: var(--text-primary);
+            outline: none;
+            width: 100%;
+            font-size: 14px;
+        }
+
+        .neu-input::placeholder {
+            color: var(--text-secondary);
+        }
+
+        /* Header - Mobile First */
+        .header {
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--bg-color);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: var(--accent);
+            border-radius: 12px;
+        }
+
+        .logo-text {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: 1px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header-btn {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            border-radius: 12px;
+        }
+
+        .search-bar {
+            display: none;
+            flex: 1;
+            max-width: 400px;
+            margin: 0 20px;
+            position: relative;
+        }
+
+        .search-bar input {
+            padding-right: 45px;
+        }
+
+        .search-bar button {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 35px;
+            height: 35px;
+            border-radius: 10px;
+        }
+
+        /* Mobile Search */
+        .mobile-search {
+            padding: 0 15px 15px;
+            display: block;
+        }
+
+        .mobile-search-container {
+            position: relative;
+        }
+
+        .mobile-search input {
+            padding-right: 45px;
+        }
+
+        .mobile-search button {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 35px;
+            height: 35px;
+            border-radius: 10px;
+        }
+
+        /* Bottom Navigation - Mobile */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            background: var(--bg-color);
+            z-index: 100;
+            box-shadow: 0 -4px 15px var(--shadow-dark);
+        }
+
+        .nav-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 8px 12px;
+            border-radius: 12px;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn i {
+            font-size: 18px;
+        }
+
+        .nav-btn.active {
+            color: var(--accent);
+            background: var(--bg-color);
+            box-shadow: inset 3px 3px 6px var(--shadow-dark),
+                        inset -3px -3px 6px var(--shadow-light);
+        }
+
+        .upload-nav-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, var(--accent), var(--accent-light));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 4px 4px 8px var(--shadow-dark),
+                        -4px -4px 8px var(--shadow-light);
+            margin-top: -25px;
+        }
+
+        /* Main Content */
+        .main-container {
+            padding: 15px;
+            padding-bottom: 90px;
+        }
+
+        /* Categories */
+        .categories {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            padding: 5px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .categories::-webkit-scrollbar {
+            display: none;
+        }
+
+        .category-btn {
+            padding: 10px 18px;
+            font-size: 12px;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .category-btn.active {
+            color: var(--accent);
+            box-shadow: inset 3px 3px 6px var(--shadow-dark),
+                        inset -3px -3px 6px var(--shadow-light);
+        }
+
+        /* Empty State */
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .empty-icon {
+            width: 120px;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            color: var(--text-secondary);
+            margin-bottom: 25px;
+            border-radius: 50%;
+        }
+
+        .empty-state h2 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+
+        .empty-state p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 25px;
+            max-width: 280px;
+        }
+
+        .empty-upload-btn {
+            padding: 15px 30px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Video Grid */
+        .video-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .video-card {
+            padding: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .video-card:active {
+            transform: scale(0.98);
+        }
+
+        .video-thumbnail {
+            width: 100%;
+            aspect-ratio: 16/9;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 12px;
+            background: var(--bg-color);
+            box-shadow: inset 3px 3px 6px var(--shadow-dark),
+                        inset -3px -3px 6px var(--shadow-light);
+        }
+
+        .video-thumbnail img,
+        .video-thumbnail video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-duration {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            padding: 4px 8px;
+            font-size: 11px;
+            font-weight: 600;
+            background: rgba(0,0,0,0.75);
+            color: white;
+            border-radius: 6px;
+        }
+
+        .video-info {
+            display: flex;
+            gap: 12px;
+        }
+
+        .video-channel-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+
+        .video-details h3 {
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: 6px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .video-meta {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .video-meta span:not(:last-child)::after {
+            content: '•';
+            margin: 0 4px;
+        }
+
+        .video-actions {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            display: flex;
+            gap: 8px;
+        }
+
+        .video-action-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            background: var(--bg-color);
+            border: none;
+            cursor: pointer;
+            box-shadow: 2px 2px 4px var(--shadow-dark),
+                        -2px -2px 4px var(--shadow-light);
+        }
+
+        .video-action-btn.delete {
+            color: #e74c3c;
+        }
+
+        /* Video Player Modal */
+        .video-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .video-modal.active {
+            display: block;
+        }
+
+        .modal-content {
+            background: var(--bg-color);
+            min-height: 100vh;
+            padding: 15px;
+            padding-bottom: 30px;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .modal-close {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .modal-title {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .player-container {
+            width: 100%;
+            aspect-ratio: 16/9;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 15px;
+            background: #000;
+            position: relative;
+        }
+
+        .player-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .player-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .player-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0,0,0,0.3);
+            cursor: pointer;
+        }
+
+        .player-overlay.hidden {
+            display: none;
+        }
+
+        .play-btn-large {
+            width: 60px;
+            height: 60px;
+            background: var(--bg-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--accent);
+            box-shadow: 4px 4px 8px rgba(0,0,0,0.3);
+        }
+
+        .player-controls {
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .progress-bar {
+            height: 6px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .progress-fill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent), var(--accent-light));
+            border-radius: 6px;
+            transition: width 0.1s ease;
+        }
+
+        .controls-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .controls-left, .controls-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .control-btn {
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .time-display {
+            font-size: 12px;
+            color: var(--text-secondary);
+            padding: 8px 12px;
+            border-radius: 8px;
+            background: var(--bg-color);
+            box-shadow: inset 2px 2px 4px var(--shadow-dark),
+                        inset -2px -2px 4px var(--shadow-light);
+        }
+
+        .video-title-section {
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .video-title-section h2 {
+            font-size: 16px;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .video-stats {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .views-date {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 15px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .action-btn.liked {
+            color: var(--accent);
+        }
+
+        .channel-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .channel-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .channel-info .avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .channel-info h4 {
+            font-size: 14px;
+            margin-bottom: 3px;
+        }
+
+        .channel-info p {
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        .subscribe-btn {
+            padding: 10px 20px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .subscribe-btn.subscribed {
+            box-shadow: inset 3px 3px 6px var(--shadow-dark),
+                        inset -3px -3px 6px var(--shadow-light);
+        }
+
+        .description-section {
+            padding: 15px;
+        }
+
+        .description-section p {
+            font-size: 13px;
+            line-height: 1.7;
+            color: var(--text-secondary);
+        }
+
+        /* Upload Modal */
+        .upload-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .upload-modal.active {
+            display: block;
+        }
+
+        .upload-content {
+            background: var(--bg-color);
+            min-height: 100vh;
+            padding: 15px;
+            padding-bottom: 30px;
+        }
+
+        .upload-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 25px;
+        }
+
+        .upload-header h3 {
+            font-size: 18px;
+        }
+
+        .upload-zone {
+            padding: 40px 20px;
+            text-align: center;
+            margin-bottom: 20px;
+            cursor: pointer;
+        }
+
+        .upload-zone i {
+            font-size: 40px;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        .upload-zone h4 {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .upload-zone p {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .upload-zone.has-file {
+            border: 2px dashed var(--accent);
+        }
+
+        .upload-zone.has-file i {
+            color: #27ae60;
+        }
+
+        .file-name {
+            font-size: 12px;
+            color: var(--accent);
+            margin-top: 10px;
+            word-break: break-all;
+        }
+
+        .thumbnail-preview {
+            width: 100%;
+            aspect-ratio: 16/9;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .thumbnail-preview.show {
+            display: block;
+        }
+
+        .thumbnail-preview video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .thumbnail-preview {
+            background: var(--bg-color);
+            box-shadow: inset 3px 3px 6px var(--shadow-dark),
+                        inset -3px -3px 6px var(--shadow-light);
+        }
+
+        .upload-btn .fa-spinner {
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .upload-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .form-group textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .upload-btn {
+            padding: 15px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--accent);
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .upload-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Sidebar - Desktop */
+        .sidebar {
+            display: none;
+        }
+
+        /* Desktop Styles */
+        @media (min-width: 768px) {
+            .header {
+                padding: 20px 30px;
+            }
+
+            .logo-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 22px;
+            }
+
+            .logo-text {
+                font-size: 20px;
+                letter-spacing: 2px;
+            }
+
+            .search-bar {
+                display: block;
+            }
+
+            .mobile-search {
+                display: none;
+            }
+
+            .bottom-nav {
+                display: none;
+            }
+
+            .main-container {
+                display: flex;
+                padding: 20px 30px;
+                padding-bottom: 30px;
+                gap: 30px;
+            }
+
+            .sidebar {
+                display: block;
+                width: 240px;
+                padding: 20px;
+                height: calc(100vh - 110px);
+                position: sticky;
+                top: 100px;
+                flex-shrink: 0;
+            }
+
+            .nav-menu {
+                list-style: none;
+            }
+
+            .nav-item {
+                margin-bottom: 10px;
+            }
+
+            .nav-link {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 12px 15px;
+                text-decoration: none;
+                color: var(--text-primary);
+                border-radius: 12px;
+                transition: all 0.3s ease;
+                font-size: 14px;
+            }
+
+            .nav-link:hover, .nav-link.active {
+                background: var(--bg-color);
+                box-shadow: inset 3px 3px 6px var(--shadow-dark),
+                            inset -3px -3px 6px var(--shadow-light);
+            }
+
+            .nav-link i {
+                width: 20px;
+                text-align: center;
+                font-size: 16px;
+            }
+
+            .nav-divider {
+                height: 2px;
+                margin: 15px 0;
+                border-radius: 2px;
+                background: var(--bg-color);
+                box-shadow: inset 2px 2px 4px var(--shadow-dark),
+                            inset -2px -2px 4px var(--shadow-light);
+            }
+
+            .content {
+                flex: 1;
+            }
+
+            .video-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 25px;
+            }
+
+            .video-card:hover {
+                transform: translateY(-3px);
+                box-shadow: 8px 8px 16px var(--shadow-dark),
+                            -8px -8px 16px var(--shadow-light);
+            }
+
+            .empty-icon {
+                width: 150px;
+                height: 150px;
+                font-size: 60px;
+            }
+
+            .empty-state h2 {
+                font-size: 24px;
+            }
+
+            .empty-state p {
+                font-size: 16px;
+                max-width: 350px;
+            }
+
+            .modal-content {
+                min-height: auto;
+                max-width: 900px;
+                margin: 40px auto;
+                border-radius: 25px;
+                padding: 25px;
+            }
+
+            .upload-content {
+                min-height: auto;
+                max-width: 550px;
+                margin: 40px auto;
+                border-radius: 25px;
+                padding: 30px;
+            }
+
+            .video-stats {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .video-grid {
+                grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            }
+
+            .sidebar {
+                width: 260px;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color);
+            border-radius: 6px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--shadow-dark);
+            border-radius: 6px;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 12px 25px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 500;
+            z-index: 2000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            background: var(--bg-color);
+            box-shadow: 6px 6px 12px var(--shadow-dark),
+                        -6px -6px 12px var(--shadow-light);
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+
+        .toast.success {
+            color: #27ae60;
+        }
+
+        .toast.error {
+            color: #e74c3c;
+        }
+
+        @media (min-width: 768px) {
+            .toast {
+                bottom: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <div class="logo-icon neu-flat">
+                <i class="fas fa-play"></i>
+            </div>
+            <span class="logo-text">NEURAFORM</span>
+        </div>
+
+        <div class="search-bar">
+            <input type="text" class="neu-input" placeholder="Search videos..." id="searchInputDesktop">
+            <button class="neu-btn" onclick="searchVideos()">
+                <i class="fas fa-search"></i>
+            </button>
+        </div>
+
+        <div class="header-actions">
+            <button class="header-btn neu-btn" onclick="openUploadModal()">
+                <i class="fas fa-plus"></i>
+            </button>
+            <button class="header-btn neu-btn">
+                <i class="fas fa-bell"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Search -->
+    <div class="mobile-search">
+        <div class="mobile-search-container">
+            <input type="text" class="neu-input" placeholder="Search videos..." id="searchInputMobile">
+            <button class="neu-btn" onclick="searchVideos()">
+                <i class="fas fa-search"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Sidebar - Desktop Only -->
+        <aside class="sidebar neu-flat">
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#" class="nav-link active" data-page="home">
+                        <i class="fas fa-home"></i>
+                        <span>Home</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="trending">
+                        <i class="fas fa-fire"></i>
+                        <span>Trending</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="explore">
+                        <i class="fas fa-compass"></i>
+                        <span>Explore</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="nav-divider"></div>
+
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="library">
+                        <i class="fas fa-folder"></i>
+                        <span>Library</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="liked">
+                        <i class="fas fa-thumbs-up"></i>
+                        <span>Liked Videos</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="nav-divider"></div>
+
+            <button class="neu-btn" style="width: 100%; padding: 15px; display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--accent); font-weight: 600;" onclick="openUploadModal()">
+                <i class="fas fa-upload"></i>
+                Upload Video
+            </button>
+        </aside>
+
+        <!-- Content -->
+        <main class="content">
+            <!-- Categories -->
+            <div class="categories">
+                <button class="category-btn neu-btn active">All</button>
+                <button class="category-btn neu-btn">Music</button>
+                <button class="category-btn neu-btn">Gaming</button>
+                <button class="category-btn neu-btn">Tech</button>
+                <button class="category-btn neu-btn">Sports</button>
+                <button class="category-btn neu-btn">News</button>
+                <button class="category-btn neu-btn">Education</button>
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="emptyState">
+                <div class="empty-icon neu-pressed">
+                    <i class="fas fa-video-slash"></i>
+                </div>
+                <h2>No Videos Yet</h2>
+                <p>Be the first to upload a video and share your content with the world!</p>
+                <button class="empty-upload-btn neu-btn" onclick="openUploadModal()">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    Upload Your First Video
+                </button>
+            </div>
+
+            <!-- Video Grid -->
+            <div class="video-grid" id="videoGrid" style="display: none;"></div>
+        </main>
+    </div>
+
+    <!-- Bottom Navigation - Mobile -->
+    <nav class="bottom-nav">
+        <button class="nav-btn active" data-page="home">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </button>
+        <button class="nav-btn" data-page="explore">
+            <i class="fas fa-compass"></i>
+            <span>Explore</span>
+        </button>
+        <button class="upload-nav-btn" onclick="openUploadModal()">
+            <i class="fas fa-plus"></i>
+        </button>
+        <button class="nav-btn" data-page="library">
+            <i class="fas fa-folder"></i>
+            <span>Library</span>
+        </button>
+        <button class="nav-btn" data-page="profile">
+            <i class="fas fa-user"></i>
+            <span>Profile</span>
+        </button>
+    </nav>
+
+    <!-- Video Player Modal -->
+    <div class="video-modal" id="videoModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="modal-close neu-btn" onclick="closeVideoModal()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <span class="modal-title">Now Playing</span>
+                <div style="width: 40px;"></div>
+            </div>
+
+            <div class="player-container" id="playerContainer">
+                <video id="videoPlayer" playsinline></video>
+                <div class="player-overlay" id="playerOverlay" onclick="togglePlay()">
+                    <div class="play-btn-large">
+                        <i class="fas fa-play" id="playIcon"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="player-controls neu-flat">
+                <div class="progress-bar neu-pressed" id="progressBar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+
+                <div class="controls-row">
+                    <div class="controls-left">
+                        <button class="control-btn neu-btn" onclick="togglePlay()">
+                            <i class="fas fa-play" id="playBtnIcon"></i>
+                        </button>
+                        <button class="control-btn neu-btn" onclick="toggleMute()">
+                            <i class="fas fa-volume-up" id="volumeIcon"></i>
+                        </button>
+                        <span class="time-display" id="timeDisplay">0:00 / 0:00</span>
+                    </div>
+                    <div class="controls-right">
+                        <button class="control-btn neu-btn" onclick="toggleFullscreen()">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="video-title-section neu-flat">
+                <h2 id="modalVideoTitle">Video Title</h2>
+                <div class="video-stats">
+                    <span class="views-date" id="modalVideoMeta">0 views • Just now</span>
+                    <div class="action-buttons">
+                        <button class="action-btn neu-btn" onclick="toggleLike(this)">
+                            <i class="fas fa-thumbs-up"></i>
+                            <span>Like</span>
+                        </button>
+                        <button class="action-btn neu-btn">
+                            <i class="fas fa-share"></i>
+                            <span>Share</span>
+                        </button>
+                        <button class="action-btn neu-btn">
+                            <i class="fas fa-folder-plus"></i>
+                            <span>Save</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="channel-section neu-flat">
+                <div class="channel-info">
+                    <div class="avatar neu-convex" style="color: var(--accent);" id="modalChannelAvatar">U</div>
+                    <div>
+                        <h4 id="modalChannelName">User</h4>
+                        <p>Subscriber</p>
+                    </div>
+                </div>
+                <button class="subscribe-btn neu-btn" onclick="toggleSubscribe(this)">Subscribe</button>
+            </div>
+
+            <div class="description-section neu-pressed">
+                <p id="modalVideoDescription">No description available.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Modal -->
+    <div class="upload-modal" id="uploadModal">
+        <div class="upload-content">
+            <div class="upload-header">
+                <h3>Upload Video</h3>
+                <button class="modal-close neu-btn" onclick="closeUploadModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="upload-zone neu-pressed" id="uploadZone" onclick="document.getElementById('fileInput').click()">
+                <i class="fas fa-cloud-upload-alt" id="uploadIcon"></i>
+                <h4 id="uploadZoneTitle">Select Video File</h4>
+                <p id="uploadZoneSubtitle">MP4, WebM, MOV supported</p>
+                <div class="file-name" id="fileName"></div>
+                <input type="file" id="fileInput" hidden accept="video/*">
+            </div>
+
+            <div class="thumbnail-preview" id="thumbnailPreview">
+                <video id="previewVideo" muted preload="metadata"></video>
+            </div>
+
+            <form class="upload-form" id="uploadForm">
+                <div class="form-group">
+                    <label>Title *</label>
+                    <input type="text" class="neu-input" id="videoTitle" placeholder="Enter video title" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea class="neu-input" id="videoDescription" placeholder="Describe your video"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Channel Name</label>
+                    <input type="text" class="neu-input" id="channelName" placeholder="Your channel name" value="My Channel">
+                </div>
+                <button type="button" class="upload-btn neu-btn" id="uploadBtn" onclick="uploadVideo()" disabled>
+                    <i class="fas fa-upload"></i>
+                    Upload Video
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // Video Storage
+        let videos = JSON.parse(localStorage.getItem('neuraform_videos')) || [];
+        let currentVideoIndex = null;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            renderVideos();
+            setupEventListeners();
+        });
+
+        // Setup Event Listeners
+        function setupEventListeners() {
+            // File Input
+            document.getElementById('fileInput').addEventListener('change', handleFileSelect);
+
+            // Category Buttons
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            // Navigation - Mobile
+            document.querySelectorAll('.nav-btn[data-page]').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            // Navigation - Desktop
+            document.querySelectorAll('.nav-link[data-page]').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            // Progress Bar
+            document.getElementById('progressBar').addEventListener('click', seekVideo);
+
+            // Video Player Events
+            const video = document.getElementById('videoPlayer');
+            video.addEventListener('timeupdate', updateProgress);
+            video.addEventListener('ended', handleVideoEnd);
+            video.addEventListener('loadedmetadata', updateTimeDisplay);
+
+            // Close modals on outside click
+            document.getElementById('videoModal').addEventListener('click', function(e) {
+                if (e.target === this) closeVideoModal();
+            });
+
+            document.getElementById('uploadModal').addEventListener('click', function(e) {
+                if (e.target === this) closeUploadModal();
+            });
+
+            // Keyboard shortcuts
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeVideoModal();
+                    closeUploadModal();
+                }
+                if (e.key === ' ' && document.getElementById('videoModal').classList.contains('active')) {
+                    e.preventDefault();
+                    togglePlay();
+                }
+            });
+
+            // Drag and Drop
+            const uploadZone = document.getElementById('uploadZone');
+            uploadZone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadZone.style.borderColor = 'var(--accent)';
+            });
+            uploadZone.addEventListener('dragleave', () => {
+                uploadZone.style.borderColor = '';
+            });
+            uploadZone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadZone.style.borderColor = '';
+                const file = e.dataTransfer.files[0];
+                if (file && file.type.startsWith('video/')) {
+                    document.getElementById('fileInput').files = e.dataTransfer.files;
+                    handleFileSelect({ target: { files: [file] } });
+                }
+            });
+        }
+
+        // Handle File Selection
+        let selectedFile = null;
+        let selectedFileDataUrl = null;
+
+        function handleFileSelect(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            // Check file size (limit to 50MB for localStorage)
+            const maxSize = 50 * 1024 * 1024; // 50MB
+            if (file.size > maxSize) {
+                showToast('File too large. Max 50MB allowed.', 'error');
+                return;
+            }
+
+            selectedFile = file;
+            
+            // Update UI
+            document.getElementById('uploadZone').classList.add('has-file');
+            document.getElementById('uploadIcon').className = 'fas fa-check-circle';
+            document.getElementById('uploadZoneTitle').textContent = 'Video Selected!';
+            document.getElementById('fileName').textContent = file.name;
+            document.getElementById('uploadBtn').disabled = false;
+
+            // Show preview
+            const previewVideo = document.getElementById('previewVideo');
+            const thumbnailPreview = document.getElementById('thumbnailPreview');
+            const tempUrl = URL.createObjectURL(file);
+            previewVideo.src = tempUrl;
+            thumbnailPreview.classList.add('show');
+
+            // Convert to base64 for persistent storage
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                selectedFileDataUrl = event.target.result;
+            };
+            reader.readAsDataURL(file);
+
+            // Auto-fill title
+            if (!document.getElementById('videoTitle').value) {
+                const fileName = file.name.replace(/\.[^/.]+$/, '');
+                document.getElementById('videoTitle').value = fileName;
+            }
+        }
+
+        // Upload Video
+        function uploadVideo() {
+            if (!selectedFile || !selectedFileDataUrl) {
+                showToast('Please select a video file and wait for it to load', 'error');
+                return;
+            }
+
+            const title = document.getElementById('videoTitle').value.trim();
+            if (!title) {
+                showToast('Please enter a title', 'error');
+                return;
+            }
+
+            // Show loading state
+            const uploadBtn = document.getElementById('uploadBtn');
+            uploadBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Uploading...';
+            uploadBtn.disabled = true;
+
+            const description = document.getElementById('videoDescription').value.trim();
+            const channelName = document.getElementById('channelName').value.trim() || 'My Channel';
+
+            // Get video duration from preview
+            const previewVideo = document.getElementById('previewVideo');
+            
+            // Create video object with base64 data URL
+            const videoData = {
+                id: Date.now(),
+                title: title,
+                description: description || 'No description provided.',
+                channel: channelName,
+                views: 0,
+                likes: 0,
+                uploadDate: new Date().toISOString(),
+                duration: formatDuration(previewVideo.duration || 0),
+                color: getRandomColor(),
+                videoUrl: selectedFileDataUrl,
+                fileName: selectedFile.name
+            };
+
+            // Try to save to localStorage
+            try {
+                videos.unshift(videoData);
+                localStorage.setItem('neuraform_videos', JSON.stringify(videos));
+                
+                // Render and close
+                renderVideos();
+                closeUploadModal();
+                resetUploadForm();
+                showToast('Video uploaded successfully!', 'success');
+            } catch (e) {
+                // localStorage quota exceeded
+                videos.shift(); // Remove the video we just added
+                showToast('Storage full! Try a smaller video or delete some videos.', 'error');
+                uploadBtn.innerHTML = '<i class="fas fa-upload"></i> Upload Video';
+                uploadBtn.disabled = false;
+            }
+        }
+
+        // Reset Upload Form
+        function resetUploadForm() {
+            selectedFile = null;
+            selectedFileDataUrl = null;
+            document.getElementById('fileInput').value = '';
+            document.getElementById('videoTitle').value = '';
+            document.getElementById('videoDescription').value = '';
+            document.getElementById('channelName').value = 'My Channel';
+            document.getElementById('uploadZone').classList.remove('has-file');
+            document.getElementById('uploadIcon').className = 'fas fa-cloud-upload-alt';
+            document.getElementById('uploadZoneTitle').textContent = 'Select Video File';
+            document.getElementById('fileName').textContent = '';
+            document.getElementById('uploadBtn').disabled = true;
+            document.getElementById('uploadBtn').innerHTML = '<i class="fas fa-upload"></i> Upload Video';
+            document.getElementById('thumbnailPreview').classList.remove('show');
+            document.getElementById('previewVideo').src = '';
+        }
+
+        // Render Videos
+        function renderVideos() {
+            const grid = document.getElementById('videoGrid');
+            const emptyState = document.getElementById('emptyState');
+
+            if (videos.length === 0) {
+                emptyState.style.display = 'flex';
+                grid.style.display = 'none';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+            grid.style.display = 'grid';
+
+            grid.innerHTML = videos.map((video, index) => `
+                <div class="video-card neu-flat">
+                    <div class="video-thumbnail" onclick="openVideoModal(${index})">
+                        <video src="${video.videoUrl}" preload="metadata"></video>
+                        <span class="video-duration">${video.duration}</span>
+                        <div class="video-actions" onclick="event.stopPropagation()">
+                            <button class="video-action-btn delete" onclick="deleteVideo(${index})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="video-info" onclick="openVideoModal(${index})">
+                        <div class="video-channel-avatar neu-convex" style="color: ${video.color}">
+                            ${video.channel[0].toUpperCase()}
+                        </div>
+                        <div class="video-details">
+                            <h3>${video.title}</h3>
+                            <div class="video-meta">
+                                <span>${video.channel}</span>
+                                <span>${video.views} views</span>
+                                <span>${getTimeAgo(video.uploadDate)}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Delete Video
+        function deleteVideo(index) {
+            if (confirm('Are you sure you want to delete this video?')) {
+                videos.splice(index, 1);
+                localStorage.setItem('neuraform_videos', JSON.stringify(videos));
+                renderVideos();
+                showToast('Video deleted', 'success');
+            }
+        }
+
+        // Open Video Modal
+        function openVideoModal(index) {
+            currentVideoIndex = index;
+            const video = videos[index];
+            
+            // Increment views
+            video.views++;
+            localStorage.setItem('neuraform_videos', JSON.stringify(videos));
+            renderVideos();
+
+            // Update modal
+            document.getElementById('modalVideoTitle').textContent = video.title;
+            document.getElementById('modalVideoMeta').textContent = `${video.views} views • ${getTimeAgo(video.uploadDate)}`;
+            document.getElementById('modalVideoDescription').textContent = video.description;
+            document.getElementById('modalChannelName').textContent = video.channel;
+            document.getElementById('modalChannelAvatar').textContent = video.channel[0].toUpperCase();
+            document.getElementById('modalChannelAvatar').style.color = video.color;
+
+            // Set video source
+            const videoPlayer = document.getElementById('videoPlayer');
+            videoPlayer.src = video.videoUrl;
+            
+            // Show modal
+            document.getElementById('videoModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close Video Modal
+        function closeVideoModal() {
+            const videoPlayer = document.getElementById('videoPlayer');
+            videoPlayer.pause();
+            videoPlayer.src = '';
+            document.getElementById('videoModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+            document.getElementById('playerOverlay').classList.remove('hidden');
+            updatePlayButton(false);
+        }
+
+        // Upload Modal Functions
+        function openUploadModal() {
+            document.getElementById('uploadModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeUploadModal() {
+            document.getElementById('uploadModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+            resetUploadForm();
+        }
+
+        // Video Controls
+        let isPlaying = false;
+
+        function togglePlay() {
+            const video = document.getElementById('videoPlayer');
+            const overlay = document.getElementById('playerOverlay');
+
+            if (video.paused) {
+                video.play();
+                isPlaying = true;
+                overlay.classList.add('hidden');
+            } else {
+                video.pause();
+                isPlaying = false;
+                overlay.classList.remove('hidden');
+            }
+            updatePlayButton(isPlaying);
+        }
+
+        function updatePlayButton(playing) {
+            const icon = playing ? 'fa-pause' : 'fa-play';
+            document.getElementById('playIcon').className = `fas ${icon}`;
+            document.getElementById('playBtnIcon').className = `fas ${icon}`;
+        }
+
+        function updateProgress() {
+            const video = document.getElementById('videoPlayer');
+            const progress = (video.currentTime / video.duration) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            updateTimeDisplay();
+        }
+
+        function updateTimeDisplay() {
+            const video = document.getElementById('videoPlayer');
+            const current = formatDuration(video.currentTime);
+            const total = formatDuration(video.duration || 0);
+            document.getElementById('timeDisplay').textContent = `${current} / ${total}`;
+        }
+
+        function seekVideo(e) {
+            const video = document.getElementById('videoPlayer');
+            const progressBar = document.getElementById('progressBar');
+            const rect = progressBar.getBoundingClientRect();
+            const percent = (e.clientX - rect.left) / rect.width;
+            video.currentTime = percent * video.duration;
+        }
+
+        function handleVideoEnd() {
+            isPlaying = false;
+            document.getElementById('playerOverlay').classList.remove('hidden');
+            updatePlayButton(false);
+        }
+
+        function toggleMute() {
+            const video = document.getElementById('videoPlayer');
+            video.muted = !video.muted;
+            document.getElementById('volumeIcon').className = `fas ${video.muted ? 'fa-volume-mute' : 'fa-volume-up'}`;
+        }
+
+        function toggleFullscreen() {
+            const container = document.getElementById('playerContainer');
+            if (document.fullscreenElement) {
+                document.exitFullscreen();
+            } else {
+                container.requestFullscreen();
+            }
+        }
+
+        // Like Toggle
+        function toggleLike(btn) {
+            btn.classList.toggle('liked');
+            if (currentVideoIndex !== null) {
+                videos[currentVideoIndex].likes += btn.classList.contains('liked') ? 1 : -1;
+                localStorage.setItem('neuraform_videos', JSON.stringify(videos));
+            }
+        }
+
+        // Subscribe Toggle
+        function toggleSubscribe(btn) {
+            btn.classList.toggle('subscribed');
+            btn.textContent = btn.classList.contains('subscribed') ? 'Subscribed' : 'Subscribe';
+        }
+
+        // Search
+        function searchVideos() {
+            const queryDesktop = document.getElementById('searchInputDesktop').value.toLowerCase();
+            const queryMobile = document.getElementById('searchInputMobile').value.toLowerCase();
+            const query = queryDesktop || queryMobile;
+
+            if (!query) {
+                renderVideos();
+                return;
+            }
+
+            const filtered = videos.filter(v => 
+                v.title.toLowerCase().includes(query) || 
+                v.channel.toLowerCase().includes(query) ||
+                v.description.toLowerCase().includes(query)
+            );
+
+            renderFilteredVideos(filtered);
+        }
+
+        function renderFilteredVideos(filteredVideos) {
+            const grid = document.getElementById('videoGrid');
+            const emptyState = document.getElementById('emptyState');
+
+            if (filteredVideos.length === 0) {
+                emptyState.style.display = 'flex';
+                emptyState.querySelector('h2').textContent = 'No Results Found';
+                emptyState.querySelector('p').textContent = 'Try searching for something else';
+                grid.style.display = 'none';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+            grid.style.display = 'grid';
+
+            grid.innerHTML = filteredVideos.map((video) => {
+                const index = videos.findIndex(v => v.id === video.id);
+                return `
+                    <div class="video-card neu-flat">
+                        <div class="video-thumbnail" onclick="openVideoModal(${index})">
+                            <video src="${video.videoUrl}" preload="metadata"></video>
+                            <span class="video-duration">${video.duration}</span>
+                        </div>
+                        <div class="video-info" onclick="openVideoModal(${index})">
+                            <div class="video-channel-avatar neu-convex" style="color: ${video.color}">
+                                ${video.channel[0].toUpperCase()}
+                            </div>
+                            <div class="video-details">
+                                <h3>${video.title}</h3>
+                                <div class="video-meta">
+                                    <span>${video.channel}</span>
+                                    <span>${video.views} views</span>
+                                    <span>${getTimeAgo(video.uploadDate)}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Utility Functions
+        function formatDuration(seconds) {
+            if (isNaN(seconds)) return '0:00';
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${mins}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        function getTimeAgo(dateString) {
+            const date = new Date(dateString);
+            const now = new Date();
+            const seconds = Math.floor((now - date) / 1000);
+
+            if (seconds < 60) return 'Just now';
+            if (seconds < 3600) return `${Math.floor(seconds / 60)} min ago`;
+            if (seconds < 86400) return `${Math.floor(seconds / 3600)} hours ago`;
+            if (seconds < 604800) return `${Math.floor(seconds / 86400)} days ago`;
+            return `${Math.floor(seconds / 604800)} weeks ago`;
+        }
+
+        function getRandomColor() {
+            const colors = ['#e74c3c', '#3498db', '#9b59b6', '#27ae60', '#f39c12', '#1abc9c', '#e91e63'];
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+
+        function showToast(message, type) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = `toast ${type} show`;
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+  </html>
